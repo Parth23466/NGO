@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VolunteerConnect | Make a Difference</title>
+<style>
+:root{--navy:#102a43;--blue:#2463eb;--teal:#0f9d83;--ink:#172b4d;--muted:#64748b;--bg:#f5f8fc;--line:#e5edf5;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.container{width:min(1140px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.25rem;font-weight:800;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:9px}.brand-mark{width:36px;height:36px;border-radius:12px;background:#e4f7f2;color:var(--teal);display:grid;place-items:center;font-size:20px}
+nav{display:flex;gap:24px;align-items:center}nav a{color:#52647b;text-decoration:none;font-size:.94rem;font-weight:600}nav a:hover{color:var(--blue)}.nav-actions{display:flex;gap:10px}
+.btn{padding:11px 17px;border-radius:10px;font-weight:700;transition:.2s}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#174bc2;transform:translateY(-1px)}.btn-light{background:#edf3ff;color:var(--blue)}.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-small{padding:8px 12px;font-size:.85rem}
+.hero{padding:76px 0 68px;background:linear-gradient(120deg,#edf5ff 0%,#f5fbff 55%,#e8f8f3 100%);overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#dff5ee;color:#087b68;padding:8px 12px;border-radius:30px;font-size:.82rem;font-weight:800}.hero h1{font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.06;letter-spacing:-2px;margin:20px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);font-size:1.1rem;line-height:1.7;max-width:570px}.hero-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.hero-visual{background:#fff;border:1px solid #e5edf5;border-radius:26px;padding:24px;box-shadow:0 25px 70px #163b6418;position:relative}.visual-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.visual-top strong{font-size:1.05rem}.live{color:#0b8b70;font-size:.8rem;font-weight:800}.impact-preview{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mini-stat{padding:18px;border-radius:16px;background:#f5f8fc}.mini-stat b{display:block;font-size:1.7rem;color:var(--navy)}.mini-stat small{color:var(--muted)}.preview-event{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:16px;display:flex;gap:14px;align-items:center}.event-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#e7f7f1;font-size:24px}.preview-event small{color:var(--muted)}
+section{padding:68px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 34px}.section-head h2{font-size:2rem;margin:0 0 10px;letter-spacing:-.7px}.section-head p{color:var(--muted);line-height:1.6;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-1px}.stat-card,.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.stat-card{text-align:center}.stat-card b{font-size:2rem;color:var(--blue);display:block}.stat-card span{color:var(--muted);font-size:.9rem}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cause-icon{width:48px;height:48px;border-radius:14px;background:#edf3ff;display:grid;place-items:center;font-size:23px;margin-bottom:16px}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.55;font-size:.94rem}.tag{display:inline-block;background:#edf7f4;color:#087b68;padding:6px 9px;border-radius:20px;font-size:.77rem;font-weight:800;margin:5px 5px 0 0}.event-card{display:flex;flex-direction:column}.event-meta{color:var(--muted);font-size:.85rem;display:grid;gap:7px;margin:10px 0 15px}.event-card .btn{margin-top:auto}
+.cta{background:var(--navy);color:#fff;border-radius:24px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta p{color:#c5d2e0;margin-bottom:0}.cta h2{margin:0;font-size:2rem}
+footer{padding:30px 0;color:var(--muted);font-size:.9rem}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.page{display:none;padding:40px 0 70px;min-height:65vh}.page.active{display:block}.page-title{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}.page-title h1{margin:0;font-size:2rem}.muted{color:var(--muted)}.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}.dash-number{font-size:2rem;font-weight:800;color:var(--blue)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.toolbar input,.toolbar select,.field input,.field select,.field textarea{width:100%;border:1px solid #dce5ef;border-radius:10px;padding:12px;background:#fff;outline:none}.toolbar input{max-width:340px}.toolbar select{max-width:190px}.field{display:grid;gap:7px;margin-bottom:15px}.field label{font-size:.9rem;font-weight:700}.field textarea{min-height:90px;resize:vertical}.event-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.empty{text-align:center;padding:35px;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:16px;grid-column:1/-1}
+.overlay{display:none;position:fixed;inset:0;background:#0b1d32a8;z-index:50;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{background:#fff;border-radius:20px;padding:26px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0}.close{background:#f1f5f9;border-radius:9px;width:34px;height:34px;font-size:20px}.form-note{font-size:.83rem;color:var(--muted);line-height:1.5}.toast{position:fixed;right:20px;bottom:20px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0002;z-index:80;display:none}.toast.show{display:block}
+@media(max-width:850px){nav{display:none}.hero-grid{grid-template-columns:1fr}.hero{padding:55px 0}.cards,.event-list{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{height:64px}.nav-actions .btn-light{display:none}.hero h1{letter-spacing:-1px}.cards,.event-list,.dashboard-grid{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:18px}.stats{gap:9px}.stat-card{padding:15px}.stat-card b{font-size:1.6rem}}
+html[data-theme="night"]{color-scheme:dark;--navy:#e3edf8;--blue:#7ea7ff;--teal:#58d3b4;--ink:#e4edf7;--muted:#a6b5c8;--bg:#0c1623;--line:#26384c;--white:#142131}
+html[data-theme="night"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="night"] header{background:#111e2d;border-color:var(--line)}
+html[data-theme="night"] .brand{color:#e5eef8}html[data-theme="night"] nav a{color:#b3c2d3}html[data-theme="night"] nav a:hover{color:#91b3ff}
+html[data-theme="night"] .btn-light{background:#23374d;color:#b5cbff}html[data-theme="night"] .btn-outline{background:#172637;color:#e2ebf5;border-color:#35495f}
+html[data-theme="night"] .hero{background:linear-gradient(120deg,#122238 0%,#132434 55%,#12302e 100%)}
+html[data-theme="night"] .hero-visual,html[data-theme="night"] .stat-card,html[data-theme="night"] .card,html[data-theme="night"] .modal,html[data-theme="night"] .empty{background:#142131;border-color:var(--line);color:var(--ink)}
+html[data-theme="night"] .mini-stat,html[data-theme="night"] .cause-icon{background:#1d3044}html[data-theme="night"] .preview-event{border-color:var(--line)}
+html[data-theme="night"] .tag{background:#1b3937;color:#81d9c1}html[data-theme="night"] section[style*="background:#eef4fa"]{background:#101d2b!important}
+html[data-theme="night"] .cta{background:#1d3550}html[data-theme="night"] footer{color:var(--muted)}html[data-theme="night"] .footer-row{border-color:var(--line)}
+html[data-theme="night"] .toolbar input,html[data-theme="night"] .toolbar select,html[data-theme="night"] .field input,html[data-theme="night"] .field select,html[data-theme="night"] .field textarea{background:#101d2b;color:var(--ink);border-color:#34485e}
+html[data-theme="night"] .close{background:#26384b;color:#e4edf7}html[data-theme="night"] .overlay{background:#020813c9}html[data-theme="night"] .toast{background:#dbe7f4;color:#142131}
+html[data-theme="night"] .page .card,html[data-theme="night"] .dashboard-grid .card{box-shadow:0 8px 25px #0002}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#" onclick="showPage('home')"><span class="brand-mark">♡</span>VolunteerConnect</a>
+  <nav><a href="#causes" onclick="showPage('home')">Explore causes</a><a href="#how" onclick="showPage('home')">How it works</a><a href="#events" onclick="showPage('home')">Opportunities</a></nav>
+  <div class="nav-actions"><button type="button" class="btn btn-outline btn-small" id="themeToggle" aria-label="Switch to night mode" aria-pressed="false">☾ Night</button><button class="btn btn-light" onclick="openAuth('login')">Log in</button><button class="btn btn-primary" onclick="openAuth('register')">Join us</button></div>
+ </div>
+</header>
+
+<main>
+<div id="homePage">
+ <div class="hero"><div class="container hero-grid">
+  <div><span class="eyebrow">✦ Small actions. Meaningful impact.</span><h1>Give your time.<br><span>Change lives.</span></h1>
+   <p>Find causes you care about, connect with trusted community organisations, and turn your skills into real-world impact.</p>
+   <div class="hero-actions"><button class="btn btn-primary" onclick="openAuth('register')">Become a volunteer →</button><button class="btn btn-outline" onclick="scrollToEvents()">Explore opportunities</button></div>
+  </div>
+  <div class="hero-visual"><div class="visual-top"><strong>Community impact</strong><span class="live">● MAKING A DIFFERENCE</span></div>
+   <div class="impact-preview"><div class="mini-stat"><b id="heroVolunteers">120+</b><small>Volunteers joined</small></div><div class="mini-stat"><b id="heroEvents">48</b><small>Opportunities</small></div><div class="mini-stat"><b>850+</b><small>Hours contributed</small></div><div class="mini-stat"><b>25</b><small>Partner NGOs</small></div></div>
+   <div class="preview-event"><div class="event-icon">🌱</div><div><b>Tree Plantation Drive</b><br><small>Community • Hyderabad</small></div><span style="margin-left:auto;color:#0f9d83;font-weight:800">Open</span></div>
+   <div class="preview-event"><div class="event-icon">📚</div><div><b>Weekend Learning Club</b><br><small>Education • Hyderabad</small></div><span style="margin-left:auto;color:#0f9d83;font-weight:800">Open</span></div>
+  </div>
+ </div></div>
+ <section><div class="container stats">
+  <div class="stat-card"><b id="statVolunteers">120+</b><span>Community volunteers</span></div><div class="stat-card"><b id="statNGOs">25</b><span>Partner organisations</span></div><div class="stat-card"><b id="statEvents">48</b><span>Opportunities listed</span></div><div class="stat-card"><b>850+</b><span>Volunteer hours</span></div>
+ </div></section>
+ <section id="causes"><div class="container"><div class="section-head"><h2>Find a cause that moves you</h2><p>Every skill and every hour can help build a stronger community. Start with a cause that matters to you.</p></div>
+  <div class="cards">
+   <article class="card"><div class="cause-icon">🌳</div><h3>Environment</h3><p>Protect green spaces, plant trees, and keep neighbourhoods clean.</p><span class="tag">Tree planting</span><span class="tag">Clean-up drives</span></article>
+   <article class="card"><div class="cause-icon">📚</div><h3>Education</h3><p>Support learning through tutoring, mentoring, and digital literacy.</p><span class="tag">Teaching</span><span class="tag">Mentoring</span></article>
+   <article class="card"><div class="cause-icon">🤝</div><h3>Community care</h3><p>Help local communities through food, health, and support initiatives.</p><span class="tag">Food support</span><span class="tag">Outreach</span></article>
+  </div>
+ </div></section>
+ <section id="how" style="background:#eef4fa"><div class="container"><div class="section-head"><h2>Making an impact is simple</h2><p>Three steps to turn your intention into meaningful action.</p></div>
+  <div class="cards"><article class="card"><div class="cause-icon">👤</div><h3>1. Create your profile</h3><p>Tell us about your interests, skills, and the causes you care about.</p></article><article class="card"><div class="cause-icon">🔎</div><h3>2. Find your match</h3><p>Explore opportunities and apply to events that fit your availability.</p></article><article class="card"><div class="cause-icon">📈</div><h3>3. Track your impact</h3><p>Record your volunteer hours and see the difference you help make.</p></article></div>
+ </div></section>
+ <section id="events"><div class="container"><div class="section-head"><h2>Featured opportunities</h2><p>Discover ways to get involved in your community.</p></div><div class="event-list" id="homeEvents"></div></div></section>
+ <section><div class="container"><div class="cta"><div><h2>Your time can change a life.</h2><p>Join a community that believes in showing up and helping out.</p></div><button class="btn btn-primary" onclick="openAuth('register')">Get started today →</button></div></div></section>
+</div>
+
+<div class="container page" id="dashboardPage">
+ <div class="page-title"><div><p class="muted" id="welcomeRole">YOUR DASHBOARD</p><h1 id="welcomeName">Welcome!</h1></div><button class="btn btn-outline" onclick="logout()">Log out</button></div>
+ <div class="dashboard-grid" id="dashboardStats"></div>
+ <div class="page-title"><div><h2 id="dashboardHeading">Your activity</h2><p class="muted" id="dashboardSub">Manage your volunteering activity.</p></div><button class="btn btn-primary" id="createEventBtn" style="display:none" onclick="openEventModal()">+ Create opportunity</button></div>
+ <div class="toolbar"><input id="dashSearch" placeholder="Search opportunities..." oninput="renderDashboardEvents()"><select id="dashCategory" onchange="renderDashboardEvents()"><option value="">All causes</option><option>Environment</option><option>Education</option><option>Community care</option></select></div>
+ <div class="event-list" id="dashboardEvents"></div>
+ <div class="card" style="margin-top:22px"><h3>My applications</h3><div id="myApplications" class="muted">No applications yet.</div></div>
+</div>
+</main>
+<footer><div class="container footer-row"><span><b>VolunteerConnect</b> · Connecting people with purpose.</span><span>Built for social good · Demo project</span></div></footer>
+
+<div class="overlay" id="authOverlay"><div class="modal"><div class="modal-head"><h2 id="authTitle">Join VolunteerConnect</h2><button class="close" onclick="closeModal('authOverlay')">×</button></div>
+ <form id="authForm" onsubmit="handleAuth(event)">
+  <div class="field"><label for="fullName">Full name</label><input id="fullName" required placeholder="Enter your name"></div>
+  <div class="field"><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div>
+  <div class="field"><label for="role">I am joining as</label><select id="role"><option value="Volunteer">Volunteer</option><option value="NGO">NGO</option></select></div>
+  <div class="field" id="skillsField"><label for="skills">Skills / interests</label><input id="skills" placeholder="Teaching, design, coding..."></div>
+  <div class="field"><label for="password">Password</label><input id="password" type="password" minlength="4" required placeholder="At least 4 characters"></div>
+  <button class="btn btn-primary" style="width:100%" id="authSubmit">Create account</button>
+  <p class="form-note">Demo mode: your profile is stored in this browser only. Do not use a real password.</p>
+ </form><p class="form-note" id="switchAuth">Already registered? <a href="#" onclick="toggleAuthMode(event)">Log in</a></p>
+</div></div>
+
+<div class="overlay" id="eventOverlay"><div class="modal"><div class="modal-head"><h2>Create an opportunity</h2><button class="close" onclick="closeModal('eventOverlay')">×</button></div>
+ <form onsubmit="createEvent(event)">
+  <div class="field"><label>Opportunity title</label><input id="newTitle" required placeholder="e.g. Weekend teaching support"></div>
+  <div class="field"><label>Cause</label><select id="newCategory"><option>Environment</option><option>Education</option><option>Community care</option></select></div>
+  <div class="field"><label>Location</label><input id="newLocation" required placeholder="City or area"></div>
+  <div class="field"><label>Date</label><input id="newDate" type="date" required></div>
+  <div class="field"><label>Skills needed</label><input id="newSkills" placeholder="Communication, teaching..."></div>
+  <div class="field"><label>Description</label><textarea id="newDescription" required placeholder="What will volunteers do?"></textarea></div>
+  <button class="btn btn-primary" style="width:100%">Publish opportunity</button>
+ </form>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const starterEvents=[
+{id:1,title:"Tree Plantation Drive",category:"Environment",location:"Hyderabad",date:"2026-12-14",skills:"Teamwork, Outdoor work",description:"Join a community tree-planting initiative and help make our neighbourhood greener.",ngo:"Green Future NGO"},
+{id:2,title:"Weekend Learning Club",category:"Education",location:"Secunderabad",date:"2026-12-19",skills:"Teaching, Communication",description:"Help school students with basic subjects and build confidence through learning.",ngo:"Bright Steps Foundation"},
+{id:3,title:"Community Food Distribution",category:"Community care",location:"Hyderabad",date:"2026-12-21",skills:"Teamwork, Organisation",description:"Support a local food distribution activity and help coordinate supplies.",ngo:"Helping Hands"}
+];
+let events=JSON.parse(localStorage.getItem("vc_events")||"null")||starterEvents;
+let users=JSON.parse(localStorage.getItem("vc_users")||"[]");
+let current=JSON.parse(sessionStorage.getItem("vc_current")||"null");
+let applications=JSON.parse(localStorage.getItem("vc_apps")||"[]");
+let authMode="register";
+const save=()=>{localStorage.setItem("vc_events",JSON.stringify(events));localStorage.setItem("vc_users",JSON.stringify(users));localStorage.setItem("vc_apps",JSON.stringify(applications))};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function showPage(which){document.getElementById("homePage").style.display=which==="home"?"block":"none";document.getElementById("dashboardPage").classList.toggle("active",which==="dashboard");window.scrollTo(0,0);if(which==="dashboard"&&current)renderDashboard()}
+function scrollToEvents(){document.getElementById("events").scrollIntoView({behavior:"smooth"})}
+function openAuth(mode){authMode=mode;document.getElementById("authTitle").textContent=mode==="register"?"Join VolunteerConnect":"Welcome back";document.getElementById("authSubmit").textContent=mode==="register"?"Create account":"Log in";document.getElementById("fullName").parentElement.style.display=mode==="register"?"grid":"none";document.getElementById("skillsField").style.display=mode==="register"?"grid":"none";document.getElementById("switchAuth").innerHTML=mode==="register"?'Already registered? <a href="#" onclick="toggleAuthMode(event)">Log in</a>':'New here? <a href="#" onclick="toggleAuthMode(event)">Create an account</a>';document.getElementById("authOverlay").classList.add("show")}
+function toggleAuthMode(e){e.preventDefault();openAuth(authMode==="register"?"login":"register")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function handleAuth(e){e.preventDefault();const email=document.getElementById("email").value.trim().toLowerCase(),password=document.getElementById("password").value;
+ if(authMode==="register"){if(users.some(u=>u.email===email)){toast("An account with this email already exists.");return}current={name:document.getElementById("fullName").value.trim(),email,role:document.getElementById("role").value,skills:document.getElementById("skills").value.trim(),password};users.push(current);save()}
+ else{current=users.find(u=>u.email===email&&u.password===password);if(!current){toast("Account not found. Check your details or register.");return}}
+ sessionStorage.setItem("vc_current",JSON.stringify(current));closeModal("authOverlay");document.getElementById("authForm").reset();showPage("dashboard");toast("Welcome, "+current.name+"!") }
+function logout(){current=null;sessionStorage.removeItem("vc_current");showPage("home");toast("You have logged out.")}
+function eventCard(ev,applyMode=false){const applied=applications.some(a=>a.eventId===ev.id&&a.email===current?.email);return `<article class="card event-card"><div class="cause-icon">${ev.category==="Environment"?"🌳":ev.category==="Education"?"📚":"🤝"}</div><span class="tag">${esc(ev.category)}</span><h3 style="margin-top:12px">${esc(ev.title)}</h3><p>${esc(ev.description)}</p><div class="event-meta"><span>📍 ${esc(ev.location)}</span><span>📅 ${esc(ev.date||"Date to be announced")}</span><span>✨ Skills: ${esc(ev.skills||"Open to all")}</span><span>🏢 ${esc(ev.ngo||"Community partner")}</span></div>${applyMode?(current?.role==="Volunteer"?`<button class="btn ${applied?"btn-light":"btn-primary"}" ${applied?"disabled":""} onclick="applyEvent(${ev.id})">${applied?"Applied ✓":"Apply to volunteer"}</button>`:`<button class="btn btn-outline" disabled>Volunteer opportunities</button>`):""}</article>`}
+function renderHomeEvents(){document.getElementById("homeEvents").innerHTML=events.slice(0,3).map(e=>eventCard(e,false)).join("")||'<div class="empty">No opportunities yet.</div>';document.getElementById("statEvents").textContent=events.length;document.getElementById("heroEvents").textContent=events.length}
+function renderDashboard(){document.getElementById("welcomeRole").textContent=current.role.toUpperCase()+" DASHBOARD";document.getElementById("welcomeName").textContent="Welcome, "+current.name;document.getElementById("createEventBtn").style.display=current.role==="NGO"?"inline-block":"none";document.getElementById("dashboardHeading").textContent=current.role==="NGO"?"Your published opportunities":"Explore opportunities";document.getElementById("dashboardSub").textContent=current.role==="NGO"?"Create and manage opportunities for volunteers.":"Find a cause and apply to make a difference.";const mine=applications.filter(a=>a.email===current.email);document.getElementById("dashboardStats").innerHTML=current.role==="NGO"?`<div class="card"><span class="muted">Opportunities posted</span><div class="dash-number">${events.filter(e=>e.owner===current.email).length}</div></div><div class="card"><span class="muted">Volunteer applications</span><div class="dash-number">${applications.filter(a=>events.some(e=>e.id===a.eventId&&e.owner===current.email)).length}</div></div><div class="card"><span class="muted">Account type</span><div class="dash-number" style="font-size:1.5rem">NGO</div></div>`:`<div class="card"><span class="muted">Applications sent</span><div class="dash-number">${mine.length}</div></div><div class="card"><span class="muted">Volunteer hours</span><div class="dash-number">${mine.filter(a=>a.completed).reduce((n,a)=>n+(a.hours||0),0)}</div></div><div class="card"><span class="muted">Your skills</span><div style="font-weight:700;margin-top:12px">${esc(current.skills||"Add skills to your profile")}</div></div>`;renderDashboardEvents();renderApplications()}
+function renderDashboardEvents(){if(!current)return;let list=events.filter(e=>(!document.getElementById("dashSearch").value||(`${e.title} ${e.location} ${e.skills}`).toLowerCase().includes(document.getElementById("dashSearch").value.toLowerCase()))&&(!document.getElementById("dashCategory").value||e.category===document.getElementById("dashCategory").value));if(current.role==="NGO")list=list.filter(e=>e.owner===current.email);document.getElementById("dashboardEvents").innerHTML=list.length?list.map(e=>eventCard(e,current.role==="Volunteer")).join(""):'<div class="empty">No matching opportunities found.</div>'}
+function applyEvent(id){if(!current||current.role!=="Volunteer"){toast("Please log in as a volunteer to apply.");return}if(applications.some(a=>a.eventId===id&&a.email===current.email)){toast("You have already applied.");return}applications.push({eventId:id,email:current.email,completed:false,hours:0});save();renderDashboard();toast("Application submitted successfully!")}
+function renderApplications(){const mine=applications.filter(a=>a.email===current.email);const box=document.getElementById("myApplications");if(!mine.length){box.textContent="No applications yet. Browse opportunities above to get started.";return}box.innerHTML=mine.map(a=>{const ev=events.find(e=>e.id===a.eventId);return ev?`<p>• <b>${esc(ev.title)}</b> — ${a.completed?`Completed (${a.hours} hours)`:"Application submitted"}</p>`:""}).join("")}
+function openEventModal(){document.getElementById("eventOverlay").classList.add("show")}
+function createEvent(e){e.preventDefault();events.unshift({id:Date.now(),title:document.getElementById("newTitle").value.trim(),category:document.getElementById("newCategory").value,location:document.getElementById("newLocation").value.trim(),date:document.getElementById("newDate").value,skills:document.getElementById("newSkills").value.trim(),description:document.getElementById("newDescription").value.trim(),ngo:current.name,owner:current.email});save();e.target.reset();closeModal("eventOverlay");renderDashboard();renderHomeEvents();toast("Your opportunity has been published!")}
+const themeToggle=document.getElementById("themeToggle");
+function setTheme(night){document.documentElement.dataset.theme=night?"night":"day";localStorage.setItem("vc_theme",night?"night":"day");themeToggle.textContent=night?"☀ Day":"☾ Night";themeToggle.setAttribute("aria-pressed",String(night));themeToggle.setAttribute("aria-label",night?"Switch to day mode":"Switch to night mode")}
+setTheme(localStorage.getItem("vc_theme")==="night");
+themeToggle.addEventListener("click",()=>setTheme(document.documentElement.dataset.theme!=="night"));renderHomeEvents();if(current)showPage("dashboard");
+</script>
+</body>
+</html>
